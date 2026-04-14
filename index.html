@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>cutei</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: pink;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            border: none;
+            border-radius: 15px;
+            background-color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            width: 400px;
+        }
+
+        .popup img {
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        .popup button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: pink;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="main-btn" onclick="showPopup1()">Click Me 💕</button>
+
+    <div class="popup" id="popup1">
+        <img src="sad.png">
+        <p>I'm sorry our team lost the game but...</p>
+        <button onclick="nextPopup(1)">Next ➡️</button>
+    </div>
+
+    <div class="popup" id="popup2">
+        <img src="cute.png">
+        <p>You won my heart 💖 and...</p>
+        <button onclick="nextPopup(2)">Next ➡️</button>
+    </div>
+
+    <div class="popup" id="popup3">
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <p>I LOVE YOU 💕</p>
+    </div>
+
+    <script>
+        function showPopup1() {
+            document.getElementById("popup1").style.display = "block";
+        }
+
+        function nextPopup(step) {
+            document.getElementById("popup" + step).style.display = "none";
+            document.getElementById("popup" + (step + 1)).style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
